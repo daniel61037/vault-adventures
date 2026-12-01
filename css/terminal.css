@@ -858,7 +858,7 @@ body.theme-blue .door-card.completed {
 
 @media (max-width: 680px) {
     .special-list {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
     }
 }
 
@@ -1864,5 +1864,209 @@ body.theme-blue .door-card.in-progress {
     .terminal-input {
         width: 100%;
         min-width: 0;
+    }
+}
+
+/* ==========================================================================
+   PERSONALAKTE (TAB 3) MOBILE WIDTH & OVERFLOW PROTECTION
+   Prevents CSS Grid/Flexbox children from stretching beyond narrow viewports
+   ========================================================================== */
+
+.tab-panel,
+.char-grid,
+.char-col,
+.terminal-box,
+.bio-grid > div,
+.special-card,
+.res-box,
+.skill-row,
+.inv-item {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.char-grid {
+    width: 100%;
+}
+
+.terminal-box h3,
+.bio-grid > div,
+.perk-list li,
+.special-card {
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.res-box {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+}
+
+.res-stepper {
+    flex-shrink: 0;
+}
+
+.skill-row {
+    gap: 8px;
+    align-items: baseline;
+}
+
+.skill-row span:first-child {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.skill-row span:last-child {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.inv-item {
+    gap: 8px;
+}
+
+.inv-item span {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.inv-item .btn-del-item {
+    flex-shrink: 0;
+}
+
+.add-item-row input {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 1024px) {
+    .char-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .char-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .char-col {
+        gap: 12px;
+    }
+
+    .terminal-box {
+        padding: 12px;
+    }
+
+    .terminal-box h3 {
+        font-size: 1rem;
+        line-height: 1.35;
+    }
+
+    .bio-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+        font-size: 0.92rem;
+    }
+
+    .char-customize-panel {
+        padding: 10px;
+    }
+
+    .char-name-edit-row .terminal-btn {
+        flex: 1 1 auto;
+        text-align: center;
+    }
+
+    .gender-btn {
+        white-space: normal;
+        text-align: center;
+        flex: 1 1 auto;
+        font-size: 0.78rem;
+        padding: 6px 8px;
+    }
+
+    .special-list {
+        grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+        gap: 6px;
+    }
+
+    .special-card {
+        padding: 8px 4px;
+    }
+
+    .special-letter {
+        font-size: 1.15rem;
+    }
+
+    .special-name {
+        font-size: 0.72rem;
+        line-height: 1.2;
+    }
+
+    .special-val {
+        font-size: 1.3rem;
+    }
+
+    .resource-controls {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .res-box {
+        padding: 8px 10px;
+    }
+
+    .res-title {
+        font-size: 0.84rem;
+    }
+
+    .combat-stats-row {
+        gap: 6px 12px;
+        font-size: 0.86rem;
+    }
+
+    .skills-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+        font-size: 0.9rem;
+    }
+
+    .skill-row {
+        padding: 6px 4px;
+    }
+
+    .inv-item {
+        padding: 6px 8px;
+        font-size: 0.88rem;
+    }
+
+    .add-item-row {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .add-item-row .terminal-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 400px) {
+    .special-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .special-name {
+        font-size: 0.68rem;
+    }
+
+    .skill-row {
+        font-size: 0.84rem;
     }
 }
